@@ -1,0 +1,88 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:m="using:ByeByeBit.Models"
+        xmlns:local="using:ByeByeBit"
+        x:Class="ByeByeBit.PreviewWindow"
+        x:DataType="local:PreviewWindow"
+        Title="ByeByeBit — предпросмотр хвостов"
+        Width="1080" Height="740" MinWidth="820" MinHeight="480"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{StaticResource Bg}"
+        Icon="/Assets/byebyebit.ico"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="34">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="24,38,24,20">
+        <StackPanel Orientation="Horizontal" Spacing="14">
+            <Grid Width="40" Height="40">
+                <Ellipse Fill="{StaticResource Orb}"/>
+            </Grid>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="TitleText" FontSize="21" FontWeight="SemiBold"/>
+                <TextBlock Classes="sub" TextWrapping="Wrap"
+                           Text="Сними галочку с того, что надо оставить. Сохранения и профили игроков защищены — включить их можно только после отдельного предупреждения."/>
+            </StackPanel>
+        </StackPanel>
+
+        <Border x:Name="DryBanner" Grid.Row="1" Classes="pill" Margin="0,14,0,0" HorizontalAlignment="Left" IsVisible="False"
+                Background="#2A2412">
+            <TextBlock Foreground="{StaticResource AmberFg}" FontSize="12"
+                       Text="Тестовый прогон: по отмеченному ничего не удалится — всё уйдёт в отчёт как «СИМУЛЯЦИЯ УДАЛЕНИЯ»"/>
+        </Border>
+
+        <Border Grid.Row="2" Classes="card" Margin="0,14,0,0" Padding="10,6">
+            <ScrollViewer>
+                <ItemsControl x:Name="GroupsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="local:PreviewGroup">
+                            <StackPanel Margin="0,10,0,4">
+                                <StackPanel Orientation="Horizontal" Spacing="8" Margin="10,0,0,6">
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13"/>
+                                    <Border Classes="pill" Padding="7,1">
+                                        <TextBlock Text="{Binding Count}" FontSize="11" Foreground="{StaticResource Sub}"/>
+                                    </Border>
+                                </StackPanel>
+                                <ItemsControl ItemsSource="{Binding Items}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="m:LeftoverItem">
+                                            <Border CornerRadius="9" Padding="8,6" Background="Transparent" Classes="row">
+                                                <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                                                    <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" Tag="{Binding}"
+                                                              IsCheckedChanged="Item_Changed" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" Classes="icon" Text="{Binding Glyph}" FontSize="15"
+                                                               Foreground="{StaticResource Sub}" Margin="6,0,12,0" VerticalAlignment="Center"/>
+                                                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Display}" TextTrimming="CharacterEllipsis" FontSize="13"
+                                                                   ToolTip.Tip="{Binding Display}"/>
+                                                        <TextBlock Classes="sub" TextTrimming="CharacterEllipsis" FontSize="11.5"
+                                                                   Text="{Binding NoteLine}" ToolTip.Tip="{Binding Note}"/>
+                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="3" Text="{Binding SizeText}" Classes="sub" Margin="14,0,6,0"
+                                                               VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto" Margin="0,14,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Отметить всё" Click="CheckAll_Click"/>
+                <Button Content="Снять всё" Click="UncheckAll_Click"/>
+            </StackPanel>
+            <TextBlock x:Name="SummaryText" Grid.Column="1" Classes="sub" VerticalAlignment="Center" Margin="18,0"
+                       TextTrimming="CharacterEllipsis"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10">
+                <Button Content="Отмена" Click="Cancel_Click"/>
+                <Button x:Name="DeleteButton" AutomationProperties.AutomationId="DeleteButton" AutomationProperties.Name="Снести отмеченное" Classes="white" Padding="18,9" Click="Delete_Click">
+                    <TextBlock x:Name="DeleteButtonText" Foreground="#111113" FontWeight="SemiBold" Text="Снести отмеченное →"/>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

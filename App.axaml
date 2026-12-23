@@ -1,0 +1,291 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ByeByeBit.App"
+             RequestedThemeVariant="Dark">
+
+    <!-- значок в трее: открыть окно или выйти полностью -->
+    <TrayIcon.Icons>
+        <TrayIcons>
+            <TrayIcon Icon="/Assets/byebyebit.ico" ToolTipText="ByeByeBit" Clicked="Tray_Clicked">
+                <TrayIcon.Menu>
+                    <NativeMenu>
+                        <NativeMenuItem Header="Открыть ByeByeBit" Click="TrayOpen_Click"/>
+                        <NativeMenuItemSeparator/>
+                        <NativeMenuItem Header="Выйти полностью" Click="TrayExit_Click"/>
+                    </NativeMenu>
+                </TrayIcon.Menu>
+            </TrayIcon>
+        </TrayIcons>
+    </TrayIcon.Icons>
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Монохромная палитра в духе референса -->
+            <SolidColorBrush x:Key="Bg" Color="#0B0B0D"/>
+            <SolidColorBrush x:Key="Frame" Color="#121214"/>
+            <SolidColorBrush x:Key="Card" Color="#18181B"/>
+            <SolidColorBrush x:Key="Inset" Color="#1F1F23"/>
+            <SolidColorBrush x:Key="Line" Color="#26262B"/>
+            <SolidColorBrush x:Key="Text" Color="#F2F2F3"/>
+            <SolidColorBrush x:Key="Sub" Color="#8E8E96"/>
+            <SolidColorBrush x:Key="Dim" Color="#5E5E66"/>
+            <SolidColorBrush x:Key="Pill" Color="#2A2A2F"/>
+            <SolidColorBrush x:Key="GreenPillBg" Color="#1B3A1F"/>
+            <SolidColorBrush x:Key="GreenPillFg" Color="#8FE39A"/>
+            <SolidColorBrush x:Key="AmberFg" Color="#E8B44C"/>
+            <SolidColorBrush x:Key="RedFg" Color="#F0727A"/>
+
+            <LinearGradientBrush x:Key="CardGrad" StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Color="#1E1E21" Offset="0"/>
+                <GradientStop Color="#161618" Offset="1"/>
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="ChromeBar" StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Color="#FAFAFB" Offset="0"/>
+                <GradientStop Color="#B9BAC0" Offset="0.5"/>
+                <GradientStop Color="#7C7D84" Offset="1"/>
+            </LinearGradientBrush>
+            <RadialGradientBrush x:Key="Orb" Center="35%,30%" GradientOrigin="35%,30%" RadiusX="70%" RadiusY="70%">
+                <GradientStop Color="#FFFFFF" Offset="0"/>
+                <GradientStop Color="#B5B6BC" Offset="0.25"/>
+                <GradientStop Color="#56575D" Offset="0.62"/>
+                <GradientStop Color="#1C1C20" Offset="1"/>
+            </RadialGradientBrush>
+
+            <!-- Fluent ToggleSwitch: белый «включено» -->
+            <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#ECECEE"/>
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#D8D8DA"/>
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#111113"/>
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#111113"/>
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#111113"/>
+            <SolidColorBrush x:Key="ToggleSwitchFillOff" Color="#1F1F23"/>
+            <SolidColorBrush x:Key="ToggleSwitchStrokeOff" Color="#3A3A40"/>
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOff" Color="#8E8E96"/>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme/>
+
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI"/>
+            <Setter Property="Foreground" Value="{StaticResource Text}"/>
+        </Style>
+        <Style Selector="TextBlock.sub">
+            <Setter Property="Foreground" Value="{StaticResource Sub}"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="Foreground" Value="{StaticResource Dim}"/>
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="LetterSpacing" Value="0.8"/>
+        </Style>
+        <Style Selector="TextBlock.title">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="TextBlock.big">
+            <Setter Property="FontSize" Value="30"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="TextBlock.icon">
+            <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+        </Style>
+
+        <!-- Карточки -->
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="{StaticResource CardGrad}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Padding" Value="20,18"/>
+        </Style>
+        <Style Selector="Border.inset">
+            <Setter Property="Background" Value="{StaticResource Inset}"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="14,12"/>
+        </Style>
+        <Style Selector="Border.pill">
+            <Setter Property="Background" Value="{StaticResource Pill}"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="9,3"/>
+        </Style>
+        <Style Selector="Border.greenpill">
+            <Setter Property="Background" Value="{StaticResource GreenPillBg}"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="Padding" Value="7,2"/>
+        </Style>
+
+        <!-- Кнопки -->
+        <Style Selector="Button">
+            <Setter Property="Background" Value="{StaticResource Pill}"/>
+            <Setter Property="Foreground" Value="{StaticResource Text}"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#34343A"/>
+            <Setter Property="Foreground" Value="{StaticResource Text}"/>
+        </Style>
+        <!-- отклик кнопок: лёгкое «вдавливание» и плавная смена фона -->
+        <Style Selector="Button">
+            <Setter Property="RenderTransform" Value="scale(1)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.12"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.96)"/>
+        </Style>
+        <Style Selector="Button /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.15"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="ListBox.apps ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.18"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="RadioButton.nav /template/ Border#bd">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.18"/>
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#1C1C20"/>
+            <Setter Property="Foreground" Value="{StaticResource Dim}"/>
+        </Style>
+        <Style Selector="Button:disabled">
+            <Setter Property="Opacity" Value="0.55"/>
+        </Style>
+        <Style Selector="Button.white">
+            <Setter Property="Background" Value="#F2F2F3"/>
+            <Setter Property="Foreground" Value="#111113"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.white:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#000000"/>
+        </Style>
+        <Style Selector="Button.ghost">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource Sub}"/>
+        </Style>
+        <Style Selector="Button.tile">
+            <Setter Property="Background" Value="#1A1A1D"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Height" Value="74"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Навигация -->
+        <Style Selector="RadioButton.nav">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" Background="Transparent" CornerRadius="10" Padding="14,10">
+                        <ContentPresenter Content="{TemplateBinding Content}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Foreground" Value="{StaticResource Sub}"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Margin" Value="0,0,0,3"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="RadioButton.nav:pointerover /template/ Border#bd">
+            <Setter Property="Background" Value="#16FFFFFF"/>
+        </Style>
+        <Style Selector="RadioButton.nav:checked /template/ Border#bd">
+            <Setter Property="Background" Value="#24FFFFFF"/>
+        </Style>
+        <Style Selector="RadioButton.nav TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Sub}"/>
+        </Style>
+        <Style Selector="RadioButton.nav:checked TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Text}"/>
+        </Style>
+
+        <!-- Сегменты (как Cumulus / Nimbus / Stratus) -->
+        <Style Selector="RadioButton.seg">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" Background="Transparent" CornerRadius="7" Padding="11,4">
+                        <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Foreground" Value="{StaticResource Sub}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+        </Style>
+        <Style Selector="RadioButton.seg:checked /template/ Border#bd">
+            <Setter Property="Background" Value="#F2F2F3"/>
+        </Style>
+        <Style Selector="RadioButton.seg:checked">
+            <Setter Property="Foreground" Value="#111113"/>
+        </Style>
+
+        <!-- Поиск -->
+        <Style Selector="TextBox.search">
+            <Setter Property="Background" Value="{StaticResource Inset}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="11"/>
+            <Setter Property="Padding" Value="38,9,12,9"/>
+            <Setter Property="Foreground" Value="{StaticResource Text}"/>
+        </Style>
+        <Style Selector="TextBox.search:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{StaticResource Inset}"/>
+            <Setter Property="BorderBrush" Value="#55FFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="TextBox.search:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{StaticResource Inset}"/>
+        </Style>
+
+        <!-- новые приложения: мягкая зелёная подсветка до следующего захода -->
+        <Style Selector="Border.row">
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+        <Style Selector="Border.row.isnew">
+            <Setter Property="Background" Value="#168FE39A"/>
+            <Setter Property="BorderBrush" Value="{StaticResource GreenPillFg}"/>
+        </Style>
+
+        <!-- Список приложений -->
+        <Style Selector="ListBox.apps">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="ListBox.apps ListBoxItem">
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Margin" Value="0,0,0,2"/>
+        </Style>
+        <Style Selector="ListBox.apps ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#14FFFFFF"/>
+        </Style>
+        <Style Selector="ListBox.apps ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#22FFFFFF"/>
+        </Style>
+        <Style Selector="ListBox.apps ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#28FFFFFF"/>
+        </Style>
+    </Application.Styles>
+</Application>

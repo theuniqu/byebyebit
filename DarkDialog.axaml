@@ -1,0 +1,29 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ByeByeBit.DarkDialog"
+        Title="ByeByeBit — вопрос"
+        Width="620" SizeToContent="Height"
+        CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource Frame}"
+        Icon="/Assets/byebyebit.ico"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="30">
+    <Border Padding="26,34,26,22">
+        <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Ellipse Width="26" Height="26" Fill="{StaticResource Orb}"/>
+                <TextBlock x:Name="TitleText" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="520"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+            <TextBlock x:Name="MessageText" TextWrapping="Wrap" Foreground="{StaticResource Sub}" LineHeight="20"/>
+            <Border x:Name="DetailsBorder" Classes="inset" IsVisible="False" MaxHeight="280">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto">
+                    <SelectableTextBlock x:Name="DetailsText" FontFamily="Cascadia Mono, Consolas" FontSize="12"
+                                         Foreground="{StaticResource Text}"/>
+                </ScrollViewer>
+            </Border>
+            <WrapPanel x:Name="ButtonsPanel" HorizontalAlignment="Right" Margin="0,8,0,0"/>
+        </StackPanel>
+    </Border>
+</Window>

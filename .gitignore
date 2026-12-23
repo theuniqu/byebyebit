@@ -1,0 +1,21 @@
+# сборки
+bin/
+obj/
+publish/
+dist/
+_wpf_backup/
+
+# личное и секреты
+*.user
+*.suo
+.vs/
+.idea/
+.claude/
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.snk
+*.log
+*.reg

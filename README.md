@@ -40,3 +40,22 @@
 **Установщик**
 
 ![Установщик](docs/screenshots/06-installer.png)
+
+## Сборка из исходников
+
+Нужны Windows 10/11 x64, .NET 8 SDK, Visual Studio 2022 Build Tools с компонентом C++ (для NativeAOT) и, для установщика, Inno Setup 6.
+
+```powershell
+winget install Microsoft.DotNet.SDK.8
+winget install Microsoft.VisualStudio.2022.BuildTools
+winget install JRSoftware.InnoSetup
+git clone https://github.com/theuniqu/byebyebit
+cd byebyebit
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
+
+Готовая программа появится в `publish\`, установщик — в `dist\`. Если делаете свою сборку из форка, поменяйте адрес репозитория в `Core\Updater.cs`, иначе программа будет обновляться из этого репозитория.
+
+## Лицензия
+
+[MIT](LICENSE). Программа удаляет файлы и ключи реестра насовсем, используйте на свой риск и сначала запускайте тестовый прогон.

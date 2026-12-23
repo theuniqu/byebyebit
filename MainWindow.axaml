@@ -1,0 +1,268 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:m="using:ByeByeBit.Models"
+        xmlns:local="using:ByeByeBit"
+        x:Class="ByeByeBit.MainWindow"
+        x:DataType="local:MainWindow"
+        Title="ByeByeBit"
+        Width="1280" Height="820" MinWidth="980" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Bg}"
+        Icon="/Assets/byebyebit.ico"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="36">
+
+    <Window.Resources>
+        <!-- иконка приложения: настоящая или буква -->
+        <DataTemplate x:Key="AppIcon" x:DataType="m:InstalledApp">
+            <Panel>
+                <Border CornerRadius="9" Background="#2A2A2F" IsVisible="{Binding HasNoIcon}">
+                    <TextBlock Text="{Binding Initial}" FontWeight="SemiBold" Foreground="{StaticResource Sub}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <Image Source="{Binding Icon}" RenderOptions.BitmapInterpolationMode="HighQuality"/>
+            </Panel>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Panel>
+        <Border Background="{StaticResource Frame}" CornerRadius="20" Margin="12,36,12,12"
+                BorderBrush="#1C1C20" BorderThickness="1">
+            <Grid RowDefinitions="Auto,*,Auto" Margin="18,16,18,12">
+
+                <!-- ═══════════════ Верхняя строка ═══════════════ -->
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,0,0,14">
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" Margin="2,0,22,0">
+                        <Image Source="/Assets/byebyebit.png" Width="30" Height="30"/>
+                        <TextBlock Text="ByeByeBit" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        <Border x:Name="ModePill" Classes="pill" Background="#2A2412" IsVisible="False" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Ellipse x:Name="ModeDot" Width="6" Height="6" Fill="{StaticResource AmberFg}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="ModeText" FontSize="11.5" Foreground="{StaticResource AmberFg}" Text="Тестовый прогон"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <Panel Grid.Column="1">
+                        <TextBox x:Name="SearchBox" AutomationProperties.AutomationId="SearchBox" Classes="search"
+                                 Watermark="Поиск" TextChanged="Search_Changed"/>
+                        <TextBlock Classes="icon" Text="&#xE721;" Foreground="{StaticResource Sub}" Margin="14,0,0,0"
+                                   VerticalAlignment="Center" IsHitTestVisible="False"/>
+                    </Panel>
+
+                    <StackPanel x:Name="SortChips" Grid.Column="2" Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center">
+                        <RadioButton Classes="seg" GroupName="Sort" Content="Новые" Tag="New" IsChecked="True" IsCheckedChanged="Sort_Changed"
+                                     ToolTip.Tip="Сначала только что установленные, дальше — по дате установки"/>
+                        <RadioButton Classes="seg" GroupName="Sort" Content="А–Я" Tag="Name" IsCheckedChanged="Sort_Changed"/>
+                        <RadioButton Classes="seg" GroupName="Sort" Content="Размер" Tag="SizeBytes" IsCheckedChanged="Sort_Changed"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4" Margin="14,0,0,0" VerticalAlignment="Center">
+                        <Button x:Name="JunkButton" AutomationProperties.AutomationId="JunkButton" Classes="ghost" Padding="10,7"
+                                Click="Junk_Click" ToolTip.Tip="Очистка системы: временные файлы, кэш обновлений, отчёты об ошибках, дампы, старые журналы">
+                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                <TextBlock Classes="icon" Text="&#xE74D;" FontSize="14" VerticalAlignment="Center"/>
+                                <TextBlock Text="Очистка" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="RefreshButton" Classes="ghost" Padding="9,7" Click="Refresh_Click" ToolTip.Tip="Пересканировать">
+                            <TextBlock Classes="icon" Text="&#xE72C;" FontSize="14"/>
+                        </Button>
+                        <Button Classes="ghost" Padding="9,7" ToolTip.Tip="Настройки">
+                            <TextBlock Classes="icon" Text="&#xE713;" FontSize="14"/>
+                            <Button.Flyout>
+                                <Flyout Placement="BottomEdgeAlignedRight">
+                                    <StackPanel Width="270" Spacing="10" Margin="4">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Text="Тестовый прогон" VerticalAlignment="Center"/>
+                                            <ToggleSwitch x:Name="DryRunSwitch" AutomationProperties.AutomationId="DryRunSwitch" Grid.Column="1"
+                                                          OnContent="" OffContent="" IsCheckedChanged="DryRun_Changed"
+                                                          ToolTip.Tip="Показать и записать в отчёт, что было бы удалено, ничего не удаляя"/>
+                                        </Grid>
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Text="Автоотчёт" VerticalAlignment="Center"/>
+                                            <ToggleSwitch x:Name="AutoSaveSwitch" Grid.Column="1" OnContent="" OffContent=""
+                                                          IsCheckedChanged="AutoSave_Changed"/>
+                                        </Grid>
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Text="Автообновление" VerticalAlignment="Center"/>
+                                            <ToggleSwitch x:Name="AutoUpdateSwitch" Grid.Column="1" OnContent="" OffContent=""
+                                                          IsCheckedChanged="AutoUpdate_Changed"/>
+                                        </Grid>
+                                        <Border Height="1" Background="{StaticResource Line}" Margin="0,2"/>
+                                        <Button x:Name="SaveReportButton" Classes="ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                                Click="SaveReport_Click" IsEnabled="False" Content="Сохранить отчёт последнего прохода"/>
+                                        <Button Classes="ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                                Click="OpenReports_Click" Content="Открыть папку отчётов"/>
+                                        <Button x:Name="CheckUpdatesButton" Classes="ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                                Click="CheckUpdates_Click">
+                                            <TextBlock x:Name="CheckUpdatesText" Text="Проверить обновления"/>
+                                        </Button>
+                                        <TextBlock x:Name="VersionText" Classes="sub" FontSize="11" Margin="10,0,0,0" Text="v1.0.0"/>
+                                    </StackPanel>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <!-- ═══════════════ Список + карточка ═══════════════ -->
+                <Grid Grid.Row="1" ColumnDefinitions="*,14,310">
+                    <Border Classes="card" Padding="12,10,6,8">
+                        <Grid RowDefinitions="Auto,*">
+                            <Grid ColumnDefinitions="34,40,*,128,120" Margin="16,2,20,6">
+                                <CheckBox x:Name="SelectAllBox" AutomationProperties.AutomationId="SelectAllBox" Margin="0,-6,0,-6"
+                                          IsCheckedChanged="SelectAll_Changed" ToolTip.Tip="Отметить все видимые"/>
+                                <TextBlock Grid.Column="2" Classes="label" Text="ПРИЛОЖЕНИЕ" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="3" Classes="label" Text="УСТАНОВЛЕНО" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="4" Classes="label" Text="РАЗМЕР" VerticalAlignment="Center"/>
+                            </Grid>
+                            <ListBox x:Name="AppsList" AutomationProperties.AutomationId="AppsList" Grid.Row="1" Classes="apps"
+                                     SelectionChanged="Apps_SelectionChanged">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="m:InstalledApp">
+                                        <Border Classes="row" Classes.isnew="{Binding IsNew}" Margin="-10,-7" Padding="10,7"
+                                                CornerRadius="10" BorderThickness="3,0,0,0">
+                                            <Grid ColumnDefinitions="34,40,*,128,120" Height="38">
+                                                <CheckBox IsChecked="{Binding IsMarked, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                                <ContentControl Grid.Column="1" Width="28" Height="28" Content="{Binding}" ContentTemplate="{StaticResource AppIcon}"
+                                                                HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                                <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,10,0">
+                                                    <DockPanel>
+                                                        <Border DockPanel.Dock="Right" Classes="greenpill" IsVisible="{Binding IsNew}"
+                                                                Margin="8,0,0,0" VerticalAlignment="Center">
+                                                            <TextBlock Text="НОВОЕ" FontSize="10" FontWeight="SemiBold" LetterSpacing="0.6"
+                                                                       Foreground="{StaticResource GreenPillFg}"/>
+                                                        </Border>
+                                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                    </DockPanel>
+                                                    <TextBlock Classes="sub" FontSize="11.5" Text="{Binding PublisherText}" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="3" Classes="sub" Text="{Binding DateText}" VerticalAlignment="Center"/>
+                                                <StackPanel Grid.Column="4" VerticalAlignment="Center" Spacing="5">
+                                                    <TextBlock Text="{Binding SizeText}" FontSize="12.5"/>
+                                                    <Panel Width="90" Height="3" HorizontalAlignment="Left">
+                                                        <Border CornerRadius="2" Background="#26262B"/>
+                                                        <Border CornerRadius="2" Background="{StaticResource ChromeBar}" HorizontalAlignment="Left"
+                                                                Width="{Binding SizeBarWidth}"/>
+                                                    </Panel>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <TextBlock x:Name="EmptyHint" Grid.Row="1" Classes="sub" Text="Ничего не нашлось" IsVisible="False"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                            <!-- панель пакетного удаления: выезжает снизу, когда что-то отмечено -->
+                            <Border x:Name="BatchBar" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Stretch"
+                                    Margin="4,0,10,6" Padding="16,10" CornerRadius="14" IsVisible="False" Opacity="0"
+                                    Background="#F2242428" BorderBrush="#3A3A40" BorderThickness="1" BoxShadow="0 8 24 0 #AA000000">
+                                <Border.RenderTransform>
+                                    <TranslateTransform Y="30"/>
+                                </Border.RenderTransform>
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <DoubleTransition Property="Opacity" Duration="0:0:0.22" Easing="CubicEaseOut"/>
+                                    </Transitions>
+                                </Border.Transitions>
+                                <Grid ColumnDefinitions="*,Auto,Auto">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock x:Name="BatchTitle" FontWeight="SemiBold" Text="Выбрано 0"/>
+                                        <TextBlock x:Name="BatchSub" Classes="sub" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Classes="ghost" Content="Снять выбор" Margin="0,0,8,0" Click="ClearMarks_Click"
+                                            VerticalAlignment="Center"/>
+                                    <Button x:Name="BatchNukeButton" Grid.Column="2" Classes="white" Padding="18,9" Click="BatchNuke_Click"
+                                            AutomationProperties.AutomationId="BatchNukeButton" AutomationProperties.Name="Снести выбранные"
+                                            VerticalAlignment="Center">
+                                        <TextBlock x:Name="BatchNukeText" Foreground="#111113" FontWeight="SemiBold" Text="Снести выбранные →"/>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Карточка выбранного приложения -->
+                    <Border Grid.Column="2" Classes="card">
+                        <Panel>
+                            <TextBlock x:Name="NoSelectionHint" Classes="sub" Text="Выбери приложение"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                            <DockPanel x:Name="DetailsPanel" IsVisible="False" x:DataType="m:InstalledApp">
+                                <StackPanel DockPanel.Dock="Top" Spacing="12">
+                                    <ContentControl Width="56" Height="56" Content="{Binding}" ContentTemplate="{StaticResource AppIcon}"
+                                                    HorizontalAlignment="Left"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" Classes="title" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Classes="sub" Text="{Binding PublisherText}" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <StackPanel DockPanel.Dock="Bottom" Spacing="6">
+                                    <TextBlock x:Name="DryHint" IsVisible="False"/>
+                                    <Button x:Name="NukeButton" AutomationProperties.AutomationId="NukeButton" AutomationProperties.Name="Снести под чистую"
+                                            Classes="white" HorizontalAlignment="Stretch" Height="42" Click="Nuke_Click">
+                                        <TextBlock x:Name="NukeText" Text="Снести под чистую →" Foreground="#111113" FontWeight="SemiBold" FontSize="14"/>
+                                    </Button>
+                                    <Button x:Name="OpenFolderButton" Classes="ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                            Content="Открыть папку" Click="OpenFolder_Click"/>
+                                </StackPanel>
+
+                                <ScrollViewer Margin="0,18,0,12" VerticalScrollBarVisibility="Auto">
+                                    <Grid ColumnDefinitions="96,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                                        <TextBlock Classes="sub" Text="Размер" Margin="0,5"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding SizeText}" Margin="0,5"/>
+                                        <TextBlock Grid.Row="1" Classes="sub" Text="Установлено" Margin="0,5"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding DateText}" Margin="0,5"/>
+                                        <TextBlock Grid.Row="2" Classes="sub" Text="Версия" Margin="0,5"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding VersionText}" Margin="0,5" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Grid.Row="3" Classes="sub" Text="Тип" Margin="0,5"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding KindText}" Margin="0,5"/>
+                                        <TextBlock Grid.Row="4" Classes="sub" Text="Папка" Margin="0,5"/>
+                                        <SelectableTextBlock Grid.Row="4" Grid.Column="1" Text="{Binding LocationText}" FontSize="12"
+                                                             TextWrapping="Wrap" Margin="0,5"/>
+                                    </Grid>
+                                </ScrollViewer>
+                            </DockPanel>
+                        </Panel>
+                    </Border>
+                </Grid>
+
+                <!-- ═══════════════ Статус ═══════════════ -->
+                <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto,Auto,Auto" Margin="4,10,4,0">
+                    <Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="{StaticResource GreenPillFg}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="StatusText" AutomationProperties.AutomationId="StatusText" Grid.Column="1" Classes="sub"
+                               Text="Прогреваю сканер..." VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <ProgressBar x:Name="BusyBar" Grid.Column="2" IsIndeterminate="True" Width="140" Height="3" MinHeight="3"
+                                 Margin="12,0" IsVisible="False" Foreground="#E6E6E8" Background="#2A2A2F" VerticalAlignment="Center"/>
+                    <Button x:Name="CancelButton" Grid.Column="3" Classes="ghost" Content="Хватит ждать" Padding="10,3"
+                            IsVisible="False" Click="Cancel_Click"/>
+                    <TextBlock x:Name="CountText" Grid.Column="4" Classes="sub" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- ═══════════════ Баннер обновления ═══════════════ -->
+        <Border x:Name="UpdateBanner" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,6,0,0"
+                Padding="16,10" CornerRadius="14" MinWidth="560" MaxWidth="760" IsVisible="False"
+                Background="#F21E1E22" BorderBrush="#3A3A40" BorderThickness="1" BoxShadow="0 10 30 0 #99000000">
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                <StackPanel Margin="4,0,16,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="UpdateTitle" FontWeight="SemiBold" Text="Вышла новая версия"/>
+                    <TextBlock x:Name="UpdateNotes" Classes="sub" TextTrimming="CharacterEllipsis"/>
+                    <ProgressBar x:Name="UpdateProgress" Height="3" MinHeight="3" Margin="0,6,0,0" Minimum="0" Maximum="1" IsVisible="False"
+                                 Foreground="#E6E6E8" Background="#2A2A2F"/>
+                </StackPanel>
+                <Button x:Name="UpdateButton" Grid.Column="1" Classes="white" Padding="18,8" Click="Update_Click" VerticalAlignment="Center">
+                    <TextBlock x:Name="UpdateButtonText" Text="Обновить" Foreground="#111113" FontWeight="SemiBold"/>
+                </Button>
+                <Button Grid.Column="2" Classes="ghost" Padding="8,6" Margin="6,0,0,0" Click="UpdateClose_Click" VerticalAlignment="Center"
+                        ToolTip.Tip="Позже">
+                    <TextBlock Classes="icon" Text="&#xE711;" FontSize="11"/>
+                </Button>
+            </Grid>
+        </Border>
+    </Panel>
+</Window>
