@@ -33,10 +33,6 @@
 
 ![Предпросмотр](docs/screenshots/04-preview.png)
 
-**Приложения Microsoft Store**
-
-![Microsoft Store](docs/screenshots/05-store.png)
-
 **Установщик**
 
 ![Установщик](docs/screenshots/06-installer.png)
